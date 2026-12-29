@@ -38,6 +38,10 @@ Sessions are kept in memory on the backend, so they are lost when it restarts.
 - Joining gives each person a token that the frontend uses for the WebSocket connections. Both tokens are JWTs valid for 1 hour.
 - Each connection can send at most 10 interest updates and 20 messages per 10 seconds.
 
+## Analytics
+
+`frontend/index.html` loads the [Umami](https://umami.is) tracker from the homelab (`stats.czubinski.dev`, website `meetly`). It counts only on `meetly.czubinski.dev` (`data-domains`), so local dev sends nothing. Query strings are left out (`data-exclude-search`), so session codes from invitation links are never sent. The views don't change the URL, so each visit counts as one page view.
+
 ## File structure
 
 - `backend/` – NestJS API run with Bun.
